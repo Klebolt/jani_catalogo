@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
-    <title>Studio Jani Brandi</title>
+    <title>Em Manutenção | Studio Jani Brandi</title>
 
-    <meta name="description" content="Studio Jani Brandi - Especialista em Alongamento de Unhas, Fibra de Vidro e Banho de Gel.">
+    <meta name="description" content="Studio Jani Brandi - Nosso site está recebendo uma camada de brilho.">
     
     <link rel="icon" type="image/png" href="img/favicon.png">
     
@@ -24,10 +24,7 @@
             --primary-text: #4a4a4a; /* Texto Cinza Escuro */
             --accent: #c5a059;      /* Dourado */
             --brand-pink: #efaac4;  /* Rosa da Marca */
-            
-            --glass: rgba(255, 255, 255, 0.9);
-            --glass-hover: #ffffff;
-            --border: rgba(239, 170, 196, 0.6);
+            --brand-pink-dark: #d88cae;
             
             --font-main: 'Poppins', sans-serif;
             --font-display: 'Orbitron', sans-serif;
@@ -36,533 +33,288 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main); list-style: none; text-decoration: none; }
 
-        *:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-        }
-
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background-color: var(--brand-pink); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background-color: var(--accent); }
-
         body {
             background-color: var(--bg);
             color: var(--primary-text);
-            overflow: hidden;
-            height: 100vh;
-            height: 100dvh;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
         }
 
-        a, button, .project-card, .skill-box { cursor: pointer; }
+        /* FUNDO ANIMADO COM CÍRCULOS DESFOCADOS */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: moveBlobs 10s infinite alternate ease-in-out;
+        }
+
+        body::before {
+            background: rgba(239, 170, 196, 0.4); /* Rosa */
+            top: -10%; left: -10%;
+        }
+
+        body::after {
+            background: rgba(197, 160, 89, 0.2); /* Dourado */
+            bottom: -10%; right: -10%;
+            animation-direction: alternate-reverse;
+        }
 
         /* HEADER */
         header {
             position: fixed; top: 0; left: 0; width: 100%; height: 70px; padding: 0 50px;
             display: flex; justify-content: space-between; align-items: center; z-index: 1000;
-            background: linear-gradient(to bottom, rgba(255, 240, 245, 0.95), transparent); /* Gradiente claro */
-            backdrop-filter: blur(2px);
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
         }
         
-        .logo { font-family: var(--font-cursive); font-size: 2rem; font-weight: 400; letter-spacing: 1px; color: var(--accent); text-shadow: 1px 1px 0px rgba(0,0,0,0.1); }
-        
-        nav ul { display: flex; gap: 30px; }
-        nav li a { color: var(--primary-text); font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; position: relative; }
-        nav li a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--brand-pink); transition: 0.3s; }
-        nav li a:hover { color: var(--accent); }
-        nav li a:hover::after { width: 100%; }
-
-        /* SLIDER CONTAINER */
-        .slider { width: 100%; height: 100%; position: relative; overflow: hidden; }
-
-        .slider::before {
-            content: ''; position: absolute; width: 100vw; height: 100vh;
-            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
-            top: 50%; left: 50%; transform: translate(-50%, -50%);
-            z-index: -1; pointer-events: none;
-        }
-
-        .list { position: absolute; top: 0; left: 0; height: 100%; width: 100%; }
-        .item {
-            position: absolute; inset: 0; 
-            display: flex; justify-content: center; align-items: center;
-            opacity: 0; transition: opacity 0.6s ease-in-out; 
-            pointer-events: none;
-        }
-        .item.active { opacity: 1; pointer-events: auto; z-index: 10; }
+        .logo { font-family: var(--font-cursive); font-size: 2.2rem; font-weight: 400; letter-spacing: 1px; color: var(--accent); text-shadow: 1px 1px 0px rgba(0,0,0,0.1); }
 
         /* GRID PRINCIPAL */
         .content-grid {
             display: grid; 
-            grid-template-columns: 45% 55%; 
+            grid-template-columns: 55% 45%; 
             width: 90%; 
-            max-width: 1400px;
-            height: 80vh; 
+            max-width: 1200px;
             align-items: center; 
-            gap: 40px;
+            gap: 50px;
+            margin-top: 70px;
+            z-index: 2;
         }
 
-        /* TEXTOS */
+        /* CARD DE TEXTO (EFEITO GLASSMORPHISM) */
         .content { 
-            padding-left: 20px;
+            background: rgba(255, 255, 255, 0.45);
+            padding: 50px;
+            border-radius: 30px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.05);
             text-align: left;
-            transform: translateX(-50px); opacity: 0; transition: 0.8s; 
             display: flex; flex-direction: column; justify-content: center;
+            animation: slideUpFade 1s ease-out forwards;
         }
-        .item.active .content { transform: translateX(0); opacity: 1; transition-delay: 0.3s; }
 
         .tag {
-            font-family: var(--font-display); color: var(--brand-pink); letter-spacing: 3px;
-            text-transform: uppercase; font-size: 0.8rem; margin-bottom: 10px; display: inline-block;
-            border-bottom: 2px solid var(--brand-pink); padding-bottom: 5px; align-self: flex-start;
+            font-family: var(--font-display); color: var(--brand-pink-dark); letter-spacing: 3px;
+            text-transform: uppercase; font-size: 0.8rem; margin-bottom: 15px; display: inline-block;
+            border-bottom: 2px solid var(--accent); padding-bottom: 5px; align-self: flex-start;
             font-weight: 700;
         }
 
         h1 { 
-            font-family: var(--font-display); font-size: 3.5rem; line-height: 1; margin-bottom: 25px; 
-            text-transform: uppercase; color: var(--accent); /* Dourado */
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            font-family: var(--font-display); font-size: 3.2rem; line-height: 1.1; margin-bottom: 15px; 
+            text-transform: uppercase; color: var(--primary-text);
         }
         
         .title-cursive {
             font-family: var(--font-cursive);
             text-transform: none;
-            color: var(--primary-text);
-            font-size: 4.5rem;
+            color: var(--accent);
+            font-size: 4.2rem;
             display: block;
-            margin-top: 10px;
+            margin-top: -5px;
+            animation: glowText 3s infinite alternate;
         }
         
         .desc { 
-            color: #666; line-height: 1.6; max-width: 90%; font-size: 1rem; 
-            margin-top: 25px; 
+            color: #555; line-height: 1.7; font-size: 1.1rem; 
+            margin-bottom: 35px; 
         }
 
-        .btn-group { display: flex; gap: 15px; margin-bottom: 10px; justify-content: flex-start; }
+        .btn-group { display: flex; gap: 15px; justify-content: flex-start; flex-wrap: wrap; }
 
         .btn-slider {
-            display: inline-flex; align-items: center; gap: 10px; padding: 12px 30px;
-            border: 1px solid var(--brand-pink); border-radius: 50px; background: #fff;
-            color: var(--brand-pink); text-transform: uppercase; font-weight: 600; font-size: 0.8rem; letter-spacing: 1px;
-            transition: 0.3s; cursor: pointer; text-decoration: none;
-            box-shadow: 0 4px 10px rgba(239, 170, 196, 0.2);
+            display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px;
+            border: none; border-radius: 50px; 
+            background: linear-gradient(135deg, var(--brand-pink), var(--brand-pink-dark));
+            color: #fff; text-transform: uppercase; font-weight: 600; font-size: 0.85rem; letter-spacing: 1px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            cursor: pointer; text-decoration: none;
+            box-shadow: 0 10px 20px rgba(239, 170, 196, 0.4);
         }
         .btn-slider:hover { 
-            background: var(--brand-pink); color: #fff; border-color: var(--brand-pink); 
-            transform: translateY(-2px); box-shadow: 0 5px 15px rgba(239, 170, 196, 0.4);
+            transform: translateY(-5px) scale(1.02); 
+            box-shadow: 0 15px 25px rgba(239, 170, 196, 0.6);
         }
 
-        /* VISUAL (LADO DIREITO) */
-        .visual {
-            height: 100%; width: 100%;
-            display: flex; align-items: center; justify-content: center;
-            transform: translateX(50px); opacity: 0; transition: 0.8s;
-        }
-        .item.active .visual { transform: translateX(0); opacity: 1; transition-delay: 0.4s; }
-
-        /* ============================
-           CARDS DE SERVIÇOS
-           ============================ */
-        .projects-wrapper {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr); 
-            gap: 20px;
-            width: 100%;
-            height: auto; 
-            max-height: 75vh; 
-            overflow-y: auto; 
-            padding: 10px;
-            scrollbar-width: thin; 
-            scrollbar-color: var(--brand-pink) transparent; 
-            align-content: start; 
-        }
-        
-        .projects-wrapper::-webkit-scrollbar { width: 6px; }
-        .projects-wrapper::-webkit-scrollbar-track { background: transparent; }
-        .projects-wrapper::-webkit-scrollbar-thumb { background-color: var(--brand-pink); border-radius: 10px; }
-
-        .project-card {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 16px; 
-            overflow: hidden;
-            display: flex; flex-direction: column;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            height: 320px; 
-            position: relative;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        }
-        
-        .project-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(197, 160, 89, 0.15);
-            z-index: 2; 
-        }
-
-        .card-image-container {
-            width: 100%; height: 50%;
-            overflow: hidden;
-            position: relative;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-
-        .card-img {
-            width: 100%; height: 100%; background-color: #f0f0f0; object-fit: cover;
-            filter: none; /* Imagem colorida */
-            transition: transform 0.6s ease;
-        }
-        
-        .project-card:hover .card-img { transform: scale(1.08); }
-        
-        .card-info { 
-            padding: 15px; 
-            display: flex; flex-direction: column; 
-            justify-content: space-between; 
-            height: 50%; 
-        }
-
-        .card-header h3 { 
-            font-family: var(--font-main); font-weight: 600; font-size: 1.1rem; margin-bottom: 5px; color: var(--primary-text); 
-            letter-spacing: 0.5px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
-        }
-
-        .tech-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
-        .tech-tag {
-            font-size: 0.65rem; color: #fff;
-            background: var(--brand-pink);
-            padding: 2px 10px; border-radius: 20px;
-            text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;
-        }
-
-        .card-info p { 
-            font-size: 0.8rem; color: #777; 
-            line-height: 1.4; margin-bottom: 10px; flex-grow: 1; 
-            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; 
-        }
-
-        .card-links { display: flex; gap: 8px; margin-top: auto; }
-        
-        .card-btn { 
-            flex: 1;
-            font-size: 0.75rem; text-align: center;
-            padding: 8px 0; border-radius: 6px; transition: 0.3s;
-            font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
-            text-decoration: none;
-        }
-        
-        .card-btn.primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
-        .card-btn.primary:hover { background: #b08d4b; border-color: #b08d4b; }
-
-        .card-btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
-        .card-btn.secondary:hover { background: var(--accent); color: #fff; }
-
-
-        /* ============================
-           MODAL & OPTIONS
-           ============================ */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255, 240, 245, 0.85); /* Fundo modal claro */
-            backdrop-filter: blur(8px);
-            z-index: 2000;
-            display: flex; justify-content: center; align-items: center;
-            opacity: 0; visibility: hidden;
-            transition: all 0.4s ease;
-        }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-
-        .modal-content {
-            background: #fff;
-            width: 90%; max-width: 800px;
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 40px;
-            position: relative;
-            transform: translateY(50px);
-            transition: all 0.4s ease;
-            box-shadow: 0 25px 50px rgba(197, 160, 89, 0.15);
-            max-height: 90vh; overflow-y: auto;
-        }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
-
-        .modal-close {
-            position: absolute; top: 20px; right: 20px;
-            background: transparent; border: none; color: var(--primary-text);
-            font-size: 1.5rem; cursor: pointer; transition: 0.3s;
-        }
-        .modal-close:hover { color: var(--brand-pink); transform: rotate(90deg); }
-
-        .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-        
-        .modal-img { 
-            width: 100%; height: auto; max-height: 400px;
-            object-fit: cover; border-radius: 12px; border: 1px solid var(--border);
-        }
-        
-        .modal-info h2 { font-family: var(--font-display); font-size: 2rem; margin-bottom: 15px; color: var(--accent); }
-        .modal-tags { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .modal-desc { color: #666; line-height: 1.7; margin-bottom: 20px; font-size: 0.95rem; }
-        .modal-links { display: flex; gap: 15px; }
-
-        /* ESTILO DAS OPÇÕES DE SERVIÇO */
-        .modal-options-container {
-            margin-bottom: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        
-        .option-item {
-            padding: 12px 15px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: 0.3s;
-            font-size: 0.9rem;
-            color: var(--primary-text);
-            background: #fff;
-        }
-
-        .option-item:hover {
-            border-color: var(--brand-pink);
-            background: rgba(239, 170, 196, 0.1);
-        }
-
-        .option-item.selected {
-            background: var(--brand-pink);
-            color: #fff;
-            border-color: var(--brand-pink);
-            box-shadow: 0 4px 10px rgba(239, 170, 196, 0.3);
-            font-weight: 600;
-        }
-
-        /* ESTILO DOS ADICIONAIS (NOVO) */
-        .addons-section {
-            margin-top: 20px;
-            border-top: 1px solid var(--border);
-            padding-top: 15px;
-            display: none; /* Oculto por padrão, ativado via JS */
-        }
-        .addons-title {
-            font-size: 0.95rem;
-            font-weight: 600;
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
             color: var(--accent);
-            margin-bottom: 10px;
-            display: block;
+            box-shadow: none;
         }
-        .addons-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
         }
-        .addon-item {
-            font-size: 0.8rem;
-            padding: 8px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            cursor: pointer;
+
+        /* ANIMAÇÃO DIVERTIDA E ELEGANTE */
+        .visual-animation {
+            position: relative;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 1.2s ease-out forwards;
+        }
+
+        .icon-container {
+            position: relative;
+            width: 200px; height: 200px;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .main-icon {
+            font-size: 7rem;
+            color: var(--brand-pink);
+            animation: floatSlow 4s ease-in-out infinite;
+            filter: drop-shadow(0 15px 20px rgba(239, 170, 196, 0.4));
+            z-index: 10;
+        }
+
+        .wand-icon {
+            position: absolute;
+            font-size: 3.5rem;
+            color: var(--accent);
+            top: -20px; right: -30px;
+            animation: orbit 6s linear infinite;
+            filter: drop-shadow(0 5px 10px rgba(197, 160, 89, 0.3));
+        }
+
+        .sparkle {
+            position: absolute;
+            color: var(--accent);
+            animation: blinkScale 2s infinite;
+        }
+
+        .s1 { top: 10%; left: 10%; font-size: 2rem; animation-delay: 0s; }
+        .s2 { top: 30%; right: 0%; font-size: 1.5rem; animation-delay: 0.5s; color: var(--brand-pink); }
+        .s3 { bottom: 10%; left: 20%; font-size: 2.2rem; animation-delay: 1s; }
+        .s4 { bottom: 25%; right: 10%; font-size: 1.2rem; animation-delay: 1.5s; }
+
+        /* BARRA DE CARREGAMENTO ESTILIZADA (TIPO ESMALTE) */
+        .loading-container {
+            position: absolute;
+            bottom: 30px;
+            width: 80%;
             text-align: center;
-            transition: 0.3s;
-            background: #fff;
-            color: var(--primary-text);
-        }
-        .addon-item:hover { border-color: var(--brand-pink); }
-        .addon-item.active { 
-            background: var(--brand-pink); 
-            color: #fff; 
-            border-color: var(--brand-pink);
-            font-weight: 600;
         }
 
-
-        /* SINGLE IMG (Geral) */
-        .single-img {
-            max-width: 100%; max-height: 450px; object-fit: contain;
-            filter: none; /* Colorido */
-            transition: 0.5s; border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 4px solid #fff;
-        }
-        .single-img:hover { transform: scale(1.02); border-color: var(--brand-pink); }
-
-        .profile-slide .single-img { border: none; box-shadow: 0 20px 50px rgba(239, 170, 196, 0.4); background: transparent; border-radius: 40px; }
-
-        /* ============================
-           NOVO CSS PARA A GALERIA CARROSSEL
-           ============================ */
-        .gallery-carousel {
-            width: 100%; height: 450px; 
-            max-width: 100%;
-            position: relative; overflow: hidden;
-            border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 4px solid #fff;
-            background: #fff;
-            /* ALTERAÇÃO 1: Puxar para a esquerda no desktop */
-            margin-left: -40px;
+        .loading-text {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            color: var(--brand-pink-dark);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            animation: blinkText 1.5s infinite;
         }
 
-        .gallery-inner { width: 100%; height: 100%; position: relative; }
-        
-        .gallery-inner img {
-            /* ALTERAÇÃO 2: Usar 'contain' para não distorcer/cortar */
-            width: 100%; height: 100%; object-fit: contain;
-            position: absolute; top: 0; left: 0;
-            opacity: 0; transition: opacity 0.5s ease-in-out;
-            pointer-events: none;
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
-        
-        .gallery-inner img.active { opacity: 1; pointer-events: auto; z-index: 2; }
-        
-        .gallery-btn {
-            position: absolute; top: 50%; transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.8); border: none;
-            color: var(--accent); font-size: 1.2rem; padding: 12px;
-            cursor: pointer; z-index: 10; border-radius: 50%;
-            transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .gallery-btn:hover { background: var(--brand-pink); color: #fff; }
-        .gallery-prev { left: 15px; }
-        .gallery-next { right: 15px; }
 
-
-        /* AMENITIES */
-        .skills-wrapper { 
-            display: grid; 
-            grid-template-columns: repeat(4, 1fr); 
-            gap: 12px; 
-            width: 100%; 
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--brand-pink),
+                var(--brand-pink) 15px,
+                var(--brand-pink-dark) 15px,
+                var(--brand-pink-dark) 30px
+            );
+            animation: loadingStripes 4s ease-in-out infinite alternate, moveStripes 1s linear infinite;
         }
-        
-        .skill-box {
-            background: #fff; 
-            padding: 15px 10px; 
-            border: 1px solid var(--border);
-            text-align: center; border-radius: 8px; transition: 0.3s; 
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            min-height: 100px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
-        }
-        
-        .skill-box:hover { border-color: var(--accent); background: #fff; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(197, 160, 89, 0.1); }
-        .skill-box i { font-size: 1.8rem; margin-bottom: 10px; color: var(--brand-pink); }
-        .skill-box span { font-size: 0.8rem; font-weight: 600; white-space: nowrap; color: var(--primary-text); }
 
-        /* MAPA */
-        .map-wrapper {
-            width: 100%; height: 100%;
-            border-radius: 12px; overflow: hidden;
-            border: 4px solid #fff;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        .map-wrapper iframe { width: 100%; height: 100%; border: 0; filter: none; }
-
-
-        /* NAVEGAÇÃO */
-        .arrows {
-            position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between;
-            padding: 0 20px; z-index: 100; pointer-events: none;
-        }
-        .arrows button {
-            width: 50px; height: 50px; border-radius: 50%; background: #fff;
-            border: 1px solid var(--border); color: var(--accent); cursor: pointer; pointer-events: auto;
-            transition: 0.3s; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        .arrows button:hover { background: var(--brand-pink); color: #fff; transform: scale(1.1); border-color: var(--brand-pink); }
-
-        .indicators {
-            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
-            display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 100;
-        }
-        .number { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--accent); }
-        .dots { display: flex; gap: 8px; }
-        .dots li { width: 8px; height: 8px; background: rgba(0,0,0,0.1); border-radius: 50%; transition: 0.3s; cursor: pointer; }
-        .dots li.active { background: var(--accent); width: 25px; border-radius: 10px; }
-
+        /* WHATSAPP FLOAT */
         .whatsapp-float {
-            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
-            background-color: #25d366; color: #FFF; border-radius: 50%; text-align: center; font-size: 30px;
+            position: fixed; bottom: 30px; right: 30px; width: 65px; height: 65px;
+            background-color: #25d366; color: #FFF; border-radius: 50%; text-align: center; font-size: 32px;
             z-index: 2000; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: 0.3s; text-decoration: none;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        .whatsapp-float:hover { transform: scale(1.1); background-color: #128c7e; color: #fff; box-shadow: 0 0 15px #25d366; }
+        .whatsapp-float:hover { transform: scale(1.15) rotate(5deg); background-color: #128c7e; box-shadow: 0 15px 25px rgba(18, 140, 126, 0.4); }
 
-        /* ============================
-           RESPONSIVIDADE
-           ============================ */
+        /* KEYFRAMES GERAIS */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px) scale(0.9); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes moveBlobs {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+        @keyframes glowText {
+            from { text-shadow: 0 0 10px rgba(197, 160, 89, 0.2); }
+            to { text-shadow: 0 0 20px rgba(197, 160, 89, 0.6); }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+        }
+        @keyframes blinkScale {
+            0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+        }
+        @keyframes loadingStripes {
+            0% { width: 15%; }
+            100% { width: 95%; }
+        }
+        @keyframes moveStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 30px 0; }
+        }
+        @keyframes blinkText {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* RESPONSIVIDADE */
         @media (max-width: 1024px) {
-            .content-grid { grid-template-columns: 1fr; width: 85%; gap: 30px; height: auto; align-items: start; padding-top: 100px; }
-            .content { padding-left: 0; text-align: center; transform: translateY(20px); align-items: center; }
-            .content h1 { font-size: 2.5rem; }
+            .content-grid { grid-template-columns: 1fr; text-align: center; padding: 40px 0; gap: 20px; }
+            .content { align-items: center; padding: 40px 30px; }
             .tag { align-self: center; } 
             .btn-group { justify-content: center; } 
-            .visual { transform: translateY(20px); height: auto; margin-bottom: 100px; }
-            .single-img { max-height: 350px; }
-            .projects-wrapper { height: 500px; max-height: none; align-content: start; }
-            .map-wrapper { height: 300px; }
-            
-            /* Ajuste Galeria Mobile */
-            .gallery-carousel { 
-                max-height: 350px; 
-                /* ALTERAÇÃO 3: Resetar a margem no mobile para ficar centralizado */
-                margin-left: 0;
-            }
+            .visual-animation { height: 350px; }
         }
 
         @media (max-width: 768px) {
-            header { padding: 0 20px; height: 60px; }
-            nav { display: none; }
-            .content-grid { padding-top: 80px; width: 90%; gap: 20px; }
-            
-            /* HOME (MOBILE) */
-            .profile-slide .content-grid { display: flex; flex-direction: column; }
-            .profile-slide .visual { order: 1; margin-bottom: 20px; height: auto; }
-            .profile-slide .content { order: 2; margin-bottom: 80px; text-align: center; align-items: center;}
-            .profile-slide .single-img { width: auto; height: 200px; max-width: 100%; object-fit: contain; }
-
-            .tag { font-size: 0.7rem; letter-spacing: 2px; align-self: center; }
-            h1 { font-size: 2.2rem; margin-bottom: 5px; }
-            .title-cursive { font-size: 3.5rem; }
-            .desc { font-size: 0.9rem; margin: 20px auto 0 auto; }
-            .btn-group { justify-content: center; flex-wrap: wrap;}
-            
-            /* PROJETOS/SERVIÇOS (MOBILE) */
-            .projects-wrapper { 
-                grid-template-columns: 1fr; 
-                grid-template-rows: auto; 
-                gap: 20px; height: 400px; max-height: none; align-content: start; padding-bottom: 40px;
-            }
-            .project-card { min-height: auto; flex-direction: row; height: 140px; }
-            .card-image-container { width: 35%; height: 100%; }
-            .card-info { width: 65%; padding: 12px; }
-            .card-header h3 { font-size: 0.9rem; }
-            .tech-tags { gap: 4px; margin-bottom: 5px; }
-            .tech-tag { font-size: 0.5rem; padding: 1px 5px;}
-            .card-info p { display: none; }
-            .card-links { margin-top: auto; }
-            .card-btn { font-size: 0.65rem; padding: 6px 0; }
-            
-            .single-img { max-height: 220px; margin: 0 auto; }
-            
-            /* Ajuste Galeria Mobile Pequeno */
-            .gallery-carousel { height: 220px; margin: 0 auto; }
-
-            /* SKILLS MOBILE */
-            .skills-wrapper { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            
-            .arrows { top: auto; bottom: 20px; padding: 0 20px; width: 100%; justify-content: space-between; }
-            .indicators { bottom: 30px; }
-            .number { font-size: 1.2rem; margin-bottom: 5px; }
-            .whatsapp-float { width: 50px; height: 50px; font-size: 25px; bottom: 85px; right: 20px; }
-            
-            .modal-content { padding: 20px; width: 95%; }
-            .modal-grid { grid-template-columns: 1fr; gap: 20px; }
-            .modal-img { height: 200px; }
-            .modal-info h2 { font-size: 1.5rem; }
+            header { padding: 0 20px; justify-content: center; }
+            .social-header { position: absolute; right: 20px; }
+            .content { padding: 30px 20px; }
+            h1 { font-size: 2.2rem; }
+            .title-cursive { font-size: 3rem; }
+            .main-icon { font-size: 5rem; }
+            .wand-icon { font-size: 2.5rem; }
+            .loading-container { width: 90%; }
+            .whatsapp-float { width: 55px; height: 55px; font-size: 28px; bottom: 20px; right: 20px; }
         }
     </style>
 </head>
@@ -570,548 +322,59 @@
 
     <header>
         <div class="logo">Studio Jani Brandi</div>
-        <nav>
-            <ul>
-                <li><a href="#" onclick="goToSlide(0)">Início</a></li>
-                <li><a href="#" onclick="goToSlide(1)">Serviços</a></li>
-                <li><a href="#" onclick="goToSlide(2)">Localização</a></li>
-                <li><a href="#" onclick="goToSlide(3)">Galeria</a></li>
-                <li><a href="#" onclick="goToSlide(4)">Diferenciais</a></li>
-            </ul>
-        </nav>
-        <div style="font-size: 1.2rem; cursor: pointer;">
-            <a href="https://www.instagram.com/janibrandi.studio/" target="_blank" style="color:var(--accent)"><i class="fab fa-instagram"></i></a>
+        <div class="social-header" style="font-size: 1.3rem;">
+            <a href="https://www.instagram.com/janibrandi.studio/" target="_blank" style="color:var(--accent); transition: 0.3s;" onmouseover="this.style.color='var(--brand-pink)'" onmouseout="this.style.color='var(--accent)'"><i class="fab fa-instagram"></i></a>
         </div>
     </header>
 
-    <div class="slider">
+    <div class="content-grid">
+        <div class="content">
+            <span class="tag">Atualização em andamento</span>
+            <h1>Recebendo uma camada<br><span class="title-cursive">Extra de Brilho!</span></h1>
+            <p class="desc">
+                Nosso site está passando por uma <strong>sessão de beleza</strong> para trazer a você uma plataforma ainda mais elegante, repleta de novidades e sofisticação.
+                <br><br>
+                <!-- Enquanto preparamos os retoques finais por aqui, nossa agenda e nosso atendimento continuam funcionando perfeitamente via WhatsApp. -->
+            </p>
+            <div class="btn-group">
+                <!-- <a href="#" onclick="openWhatsApp()" class="btn-slider"><i class="fab fa-whatsapp" style="font-size:1.2rem;"></i> Agendar Horário</a> -->
+                <a href="https://www.instagram.com/janibrandi.studio/" target="_blank" class="btn-slider btn-outline">
+                    <i class="fab fa-instagram" style="font-size:1.2rem;"></i> Acompanhar
+                </a>
+            </div>
+        </div>
         
-        <div class="item active profile-slide">
-            <div class="content-grid">
-                <div class="content">
-                    <span class="tag">NAIL DESIGNER</span>
-                    <div class="btn-group">
-                        <a href="#" onclick="goToSlide(1)" class="btn-slider"><i class="fab fa-whatsapp"></i> Agendar Agora</a>
-                        <a href="https://www.instagram.com/janibrandi.studio/" target="_blank" class="btn-slider"><i class="fab fa-instagram"></i> Instagram</a>
-                    </div>
+        <div class="visual-animation">
+            <div class="icon-container">
+                <i class="fas fa-hand-sparkles main-icon"></i>
+                <i class="fas fa-wand-magic-sparkles wand-icon"></i>
+            </div>
 
-                    <p class="desc">
-                        <strong>Elegância e sofisticação</strong> para suas unhas.
-                        <br>Especialista em alongamentos de alto padrão, proporcionando beleza, resistência e naturalidade.
-                    </p>
-                </div>
-                <div class="visual">
-                    <img class="single-img" src="img/home.jpeg" alt="Jani Brandi Nail Designer">
+            <i class="fas fa-gem sparkle s1"></i>
+            <i class="fas fa-star sparkle s2"></i>
+            <i class="fas fa-star sparkle s3"></i>
+            <i class="fas fa-heart sparkle s4"></i>
+            
+            <div class="loading-container">
+                <div class="loading-text">Secando o esmalte...</div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
                 </div>
             </div>
         </div>
-
-        <div class="item">
-            <div class="content-grid">
-                <div class="content">
-                    <span class="tag">CATÁLOGO</span>
-                    <h1>NOSSOS<br>SERVIÇOS</h1>
-                    <p class="desc">
-                        Procedimentos realizados com produtos de alta qualidade e técnicas modernas.
-                        <br>Escolha o seu e agende.
-                    </p>
-                </div>
-                
-                <div class="visual">
-                    <div class="projects-wrapper" id="services-container">
-                        </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item">
-            <div class="content-grid">
-                <div class="content">
-                    <span class="tag">LOCALIZAÇÃO</span>
-                    <h1>ONDE<br>ESTAMOS</h1>
-                    <p class="desc">
-                        <i class="fas fa-map-marker-alt" style="color:var(--brand-pink)"></i> 
-                        <strong>Av. Eng. Armando de Arruda Pereira, 4070</strong><br>
-                        Vila do Encontro - São Paulo/SP
-                    </p>
-                    <div class="btn-group">
-                        <button class="btn-slider" onclick="window.open('https://maps.app.goo.gl/ANcPw5LEJgVy92KfA')">Traçar Rota <i class="fas fa-location-arrow"></i></button>
-                    </div>
-                </div>
-                
-                <div class="visual">
-                    <div class="map-wrapper">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3654.2047807514477!2d-46.638795623911136!3d-23.66863366554345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce45cf8819e45d%3A0xd00950af08fc77ac!2sJani%20Brandi%20Studio!5e0!3m2!1spt-BR!2sbr!4v1768265322092!5m2!1spt-BR!2sbr" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item">
-            <div class="content-grid">
-                <div class="content">
-                    <span class="tag">PORTFÓLIO</span>
-                    <h1>GALERIA<br>DE ARTE</h1>
-                    <div class="btn-group">
-                        <button class="btn-slider" onclick="window.open('https://www.instagram.com/janibrandi.studio/')">Ver Mais Fotos</button>
-                    </div>
-                    <p class="desc">Confira alguns dos resultados incríveis de nossas clientes.</p>
-                </div>
-                <div class="visual">
-                    <div class="gallery-carousel">
-                        <div class="gallery-inner" id="gallery-inner">
-                            <img src="img/1.jpeg" class="active" alt="Galeria 1">
-                            <img src="img/2.jpeg" alt="Galeria 2">
-                            <img src="img/9.jpeg" alt="Galeria 3">
-                            <img src="img/6.jpeg" alt="Galeria 4">
-                            <img src="img/12.jpeg" alt="Galeria 5">
-                            <img src="img/5.jpeg" alt="Galeria 5">
-                            <img src="img/3.jpeg" alt="Galeria 5">
-                            <img src="img/8.jpeg" alt="Galeria 5">
-                            <img src="img/11.jpeg" alt="Galeria 5">
-                        </div>
-                        <button class="gallery-btn gallery-prev" onclick="moveGallery(-1)"><i class="fas fa-chevron-left"></i></button>
-                        <button class="gallery-btn gallery-next" onclick="moveGallery(1)"><i class="fas fa-chevron-right"></i></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item">
-            <div class="content-grid">
-                <div class="content">
-                    <span class="tag">POR QUE NÓS?</span>
-                    <h1>NOSSOS<br>DIFERENCIAIS</h1>
-                    <p class="desc">Mais que um serviço, uma experiência de autocuidado.</p>
-                    <div class="visual" style="transform: none; opacity: 1; width: 100%;">
-                        <div class="skills-wrapper">
-                            <div class="skill-box"><i class="fas fa-gem"></i><span>Qualidade</span></div>
-                            <div class="skill-box"><i class="fas fa-pump-soap"></i><span>Higiene</span></div>
-                            <div class="skill-box"><i class="fas fa-coffee"></i><span>Conforto</span></div>
-                            <div class="skill-box"><i class="fas fa-wifi"></i><span>Wi-Fi</span></div>
-                            <div class="skill-box"><i class="fas fa-clock"></i><span>Pontualidade</span></div>
-                            <div class="skill-box"><i class="fas fa-star"></i><span>Experiência</span></div>
-                            <div class="skill-box"><i class="fas fa-heart"></i><span>Cuidado</span></div>
-                            <div class="skill-box"><i class="fas fa-medal"></i><span>Certificada</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="visual" style="display:none;"></div>
-            </div>
-        </div>
-
     </div>
 
-    <div class="arrows">
-        <button id="prev"><i class="fas fa-chevron-left"></i></button>
-        <button id="next"><i class="fas fa-chevron-right"></i></button>
-    </div>
-
-    <div class="indicators">
-        <div class="number">01</div>
-        <ul class="dots">
-            <li class="active" onclick="goToSlide(0)"></li>
-            <li onclick="goToSlide(1)"></li>
-            <li onclick="goToSlide(2)"></li>
-            <li onclick="goToSlide(3)"></li>
-            <li onclick="goToSlide(4)"></li>
-        </ul>
-    </div>
-
-    <a href="#" onclick="openWhatsApp()" class="whatsapp-float" title="Agendar no WhatsApp">
+    <a href="#" onclick="openWhatsApp()" class="whatsapp-float" title="Falar no WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <div id="projectModal" class="modal-overlay">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal()">×</button>
-            <div class="modal-grid">
-                <div class="modal-left">
-                    <img id="m-img" src="" class="modal-img">
-                </div>
-                <div class="modal-info">
-                    <h2 id="m-title">Título do Serviço</h2>
-                    <div id="m-tags" class="modal-tags"></div>
-                    <p id="m-desc" class="modal-desc">Descrição completa...</p>
-                    
-                    <div id="m-options" class="modal-options-container"></div>
-
-                    <div id="m-addons-container" class="addons-section">
-                        <span class="addons-title">Deseja incluir algo a mais?</span>
-                        <div id="m-addons-grid" class="addons-grid">
-                            </div>
-                    </div>
-
-                    <div class="modal-links">
-                        <a id="m-btn-agenda" href="#" target="_blank" class="btn-slider">Agendar Este Serviço</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script>
-        // CONFIGURAÇÃO
-        const numeroWhatsApp = "5511993564007";
-
-        // DADOS DOS SERVIÇOS (COM OPÇÕES)
-        const servicesData = [
-            {
-                title: "Manicure e Pedicure",
-                img: "img/tradicional.jpeg", 
-                tags: ["Cutilagem", "Esmaltação"],
-                desc: "Serviço completo de cutilagem funda e esmaltação perfeita. Utilizamos materiais esterilizados e descartáveis para sua total segurança.",
-                options: [
-                    { name: "Apenas Mão", price: "35,00" },
-                    { name: "Apenas Pé", price: "40,00" },
-                    { name: "Mão e Pé", price: "70,00" }
-                ]
-            },
-
-            {
-                title: "Spa dos Pés",
-                img: "img/péss.jpeg",
-                tags: ["Relaxamento", "Hidratação"],
-                desc: "Tratamento com remoção de calosidades e células mortas, esfoliação para renovação da pele e finalização com creme hidratante. Proporciona pés macios, saudáveis e bem cuidados.",
-                options: [
-                    { name: "Spa dos Pés", price: "55,00" }
-                
-                ]
-            },
-
-            {
-                title: "Blindagem",
-                img: "img/blindagem.png",
-                tags: ["Manicure", "Pedicure", "Unhas fortes"],
-                desc: "Preparação da unha natural + aplicação de gel base + Esmaltação em gel (Não alonga) Cutilagem inclusa",
-                options: [
-                    { name: "Aplicação", price: "100,00" }
-                    
-                ]
-            },
-            {
-                title: "Banho de Gel",
-                img: "img/banhodegel.jpeg",
-                tags: ["Proteção", "Brilho"],
-                desc: "Uma camada de gel sobre suas unhas naturais (sem alongar). Evita quebras, lascas e mantém o esmalte por muito mais tempo.",
-                options: [
-                    { name: "Aplicação", price: "130,00" },
-                    { name: "Manutenção", price: "105,00" }
-                
-                ]
-            },
-            {
-                title: "Alongamento",
-                img: "img/moldef1.jpeg",
-                tags: ["Molde F1"],
-                desc: "Alongamentos resistentes e com aspecto natural. A solução para unhas bonitas e práticas.",
-                options: [
-                    { name: "Aplicação", price: "150,00" },
-                    { name: "Manutenção", price: "110,00" }
-                ]
-            },
-            {
-                title: "Sobrancelha",
-                img: "img/sobrancelha2.jpeg",
-                tags: ["Pinça"],
-                desc: "A arte do design que valoriza sua expressão.",
-                options: [
-                    { name: "Design Tradicional", price: "35,00" },
-                    { name: "Depilação - Buço", price: "20,00" }
-                ]
-            },
-            {
-                title: "Adicionais",
-                img: "img/strass.webp",
-                tags: ["Detalhes", "Glamour"],
-                desc: "Dê um toque único às suas unhas! Escolha aqui seus designs e adicionais favoritos.",
-                options: [
-                    { name: "Adesivo", price: "2,00" },
-                    { name: "Strass", price: "5,00" },
-                    { name: "Francesinha Tradicional", price: "8,00" },
-                    { name: "Francesinha em Gel", price: "12,00" }
-                ]   
-            },
-            {
-                title: "Nail Arts",
-                img: "img/nailart3.jpeg",
-                tags: ["NailStyle", "NailDesign"],
-                desc: "Este design é perfeito para quem busca sofisticação e versatilidade, combinando com qualquer ocasião",
-                options: [
-                    { name: "Decoração Simples", price: "2,00" },
-                    { name: "Pedraria", price: "5,00" },
-                    { name: "Aplicação unha avulsa", price: "12,00" },
-                    { name: "Encapsulada (par)", price: "20,00" },
-                    { name: "Remoção do gel", price: "50,00" }
-                ]
-            }
-        ];
-
-        // FUNÇÃO PARA GERAR O WHATSAPP
-        function openWhatsApp(msg = "") {
-            const text = msg ? msg : "Olá, gostaria de agendar um horário.";
+        function openWhatsApp() {
+            const numeroWhatsApp = "5511993564007";
+            const text = "Olá! Vi que o site está recebendo alguns retoques, mas gostaria de conversar sobre um agendamento.";
             const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(text)}`;
             window.open(url, '_blank');
         }
-
-        // POPULAR O GRID DE SERVIÇOS
-        const servicesContainer = document.getElementById('services-container');
-        
-        servicesData.forEach((service, index) => {
-            const card = document.createElement('div');
-            card.className = 'project-card';
-            
-            card.innerHTML = `
-                <div class="card-image-container">
-                    <img src="${service.img}" class="card-img" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <div class="card-header">
-                        <div class="tech-tags">
-                            ${service.tags.map(tag => `<span class="tech-tag">${tag}</span>`).join('')}
-                        </div>
-                        <h3>${service.title}</h3>
-                    </div>
-                    <p>${service.desc}</p>
-                    <div class="card-links">
-                        <button class="card-btn primary" onclick="openModal(${index})">Ver Detalhes</button>
-                    </div>
-                </div>
-            `;
-            servicesContainer.appendChild(card);
-        });
-
-        // VARIÁVEIS GLOBAIS DE ESTADO
-        let currentSelectedOption = null;
-        let currentSelectedAddons = []; // Array para armazenar múltiplos adicionais
-
-        // EXTRAIR LISTA COMPLETA DE ADICIONAIS DISPONÍVEIS
-        const globalAddonsList = [
-            ...servicesData.find(s => s.title === "Adicionais").options,
-            ...servicesData.find(s => s.title === "Nail Arts").options
-        ];
-
-        // LÓGICA DO MODAL
-        const modal = document.getElementById('projectModal');
-        const modalOptionsContainer = document.getElementById('m-options');
-        const modalAddonsContainer = document.getElementById('m-addons-container');
-        const modalAddonsGrid = document.getElementById('m-addons-grid');
-        const btnAgenda = document.getElementById('m-btn-agenda');
-        
-        function openModal(index) {
-            const service = servicesData[index];
-            document.getElementById('m-title').innerText = service.title;
-            document.getElementById('m-desc').innerText = service.desc;
-            document.getElementById('m-img').src = service.img;
-            
-            // Limpa as tags anteriores e adiciona as novas
-            const tagContainer = document.getElementById('m-tags');
-            tagContainer.innerHTML = '';
-            service.tags.forEach(tag => {
-                const span = document.createElement('span');
-                span.className = 'tech-tag';
-                span.innerText = tag;
-                tagContainer.appendChild(span);
-            });
-
-            // GERA AS OPÇÕES DE SERVIÇO (RÁDIO/ÚNICA ESCOLHA)
-            modalOptionsContainer.innerHTML = ''; 
-            currentSelectedOption = service.options[0]; // Seleciona a primeira por padrão
-            currentSelectedAddons = []; // Reseta adicionais
-
-            service.options.forEach((opt, idx) => {
-                const optBtn = document.createElement('div');
-                optBtn.className = `option-item ${idx === 0 ? 'selected' : ''}`;
-                optBtn.innerHTML = `<span>${opt.name}</span> <span>R$ ${opt.price}</span>`;
-                
-                optBtn.onclick = () => {
-                    document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
-                    optBtn.classList.add('selected');
-                    currentSelectedOption = opt;
-                    updateAgendaButton(service.title);
-                };
-                modalOptionsContainer.appendChild(optBtn);
-            });
-
-            // GERA A ÁREA DE ADICIONAIS (SE NÃO FOR SOMBRANCELHA)
-            if (service.title === "Sombrancelha") {
-                modalAddonsContainer.style.display = "none";
-            } else {
-                modalAddonsContainer.style.display = "block";
-                modalAddonsGrid.innerHTML = ''; // Limpa anteriores
-
-                globalAddonsList.forEach((addon) => {
-                    const addBtn = document.createElement('div');
-                    addBtn.className = 'addon-item';
-                    addBtn.innerHTML = `${addon.name} (+ R$ ${addon.price})`;
-                    
-                    addBtn.onclick = () => {
-                        // Toggle visual
-                        addBtn.classList.toggle('active');
-                        
-                        // Toggle lógica no array
-                        const exists = currentSelectedAddons.find(a => a.name === addon.name);
-                        if (exists) {
-                            currentSelectedAddons = currentSelectedAddons.filter(a => a.name !== addon.name);
-                        } else {
-                            currentSelectedAddons.push(addon);
-                        }
-                        updateAgendaButton(service.title);
-                    };
-                    modalAddonsGrid.appendChild(addBtn);
-                });
-            }
-
-            // Atualiza botão inicial
-            updateAgendaButton(service.title);
-            modal.classList.add('active');
-        }
-
-        // --- FUNÇÃO AJUSTADA PARA SOMAR VALORES E ENVIAR AO WHATSAPP ---
-        function updateAgendaButton(serviceTitle) {
-            if(currentSelectedOption) {
-                
-                // 1. Calcula o preço base (troca vírgula por ponto para somar)
-                let totalPrice = parseFloat(currentSelectedOption.price.replace(',', '.'));
-                
-                let addonsText = "";
-                
-                // 2. Soma os adicionais se houver
-                if (currentSelectedAddons.length > 0) {
-                    addonsText += `\n\nAdicionais:`;
-                    currentSelectedAddons.forEach(add => {
-                        totalPrice += parseFloat(add.price.replace(',', '.'));
-                        addonsText += `\n+ ${add.name} (R$ ${add.price})`;
-                    });
-                }
-
-                // 3. Formata o total de volta para moeda brasileira (ex: "55,00")
-                const totalFormatted = totalPrice.toFixed(2).replace('.', ',');
-
-                // 4. Monta a mensagem final para o WhatsApp com o SOMATÓRIO
-                let msg = `Olá, vi no site e gostaria de agendar:\n*${serviceTitle}*`;
-                msg += `\nOpção: *${currentSelectedOption.name}* (R$ ${currentSelectedOption.price})`;
-                
-                msg += addonsText;
-                
-                msg += `\n\n*Valor Total Estimado: R$ ${totalFormatted}*`;
-
-                // 5. Atualiza o botão
-                btnAgenda.onclick = () => openWhatsApp(msg);
-                btnAgenda.innerHTML = `Agendar (Total: R$ ${totalFormatted})`; 
-            }
-        }
-
-        function closeModal() {
-            modal.classList.remove('active');
-        }
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-        });
-
-        // --- LÓGICA DO SLIDER (MANTIDA IGUAL) ---
-        let items = document.querySelectorAll('.slider .item');
-        let next = document.getElementById('next');
-        let prev = document.getElementById('prev');
-        let numberDisplay = document.querySelector('.number');
-        let dots = document.querySelectorAll('.dots li');
-        let sliderContainer = document.querySelector('.slider');
-        let projectsWrapper = document.querySelector('.projects-wrapper');
-
-        let active = 0;
-        let countItems = items.length;
-
-        function reloadSlider() {
-            let oldActive = document.querySelector('.slider .item.active');
-            oldActive.classList.remove('active');
-            let oldDot = document.querySelector('.dots li.active');
-            oldDot.classList.remove('active');
-
-            items[active].classList.add('active');
-            dots[active].classList.add('active');
-            numberDisplay.innerText = '0' + (active + 1);
-        }
-
-        next.onclick = function() {
-            active = active + 1;
-            if (active >= countItems) active = 0;
-            reloadSlider();
-        }
-
-        prev.onclick = function() {
-            active = active - 1;
-            if (active < 0) active = countItems - 1;
-            reloadSlider();
-        }
-
-        function goToSlide(index) {
-            active = index;
-            reloadSlider();
-        }
-
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'ArrowRight') next.click();
-            else if (event.key === 'ArrowLeft') prev.click();
-        });
-
-        // SWIPE TOUCH
-        let touchStartX = 0;
-        let touchEndX = 0;
-        let sliderContainerSwipe = document.querySelector('.slider');
-        sliderContainerSwipe.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX);
-        sliderContainerSwipe.addEventListener('touchend', e => {
-            touchEndX = e.changedTouches[0].screenX;
-            handleSwipe(e);
-        });
-
-        function handleSwipe(e) {
-            // Evita swipe se estiver dentro da lista de projetos ou do novo carrossel
-            if (e.target.closest('.projects-wrapper') || e.target.closest('.gallery-carousel')) return; 
-            if (touchEndX < touchStartX - 50) next.click();
-            if (touchEndX > touchStartX + 50) prev.click();
-        }
-        
-        if(projectsWrapper) {
-            projectsWrapper.addEventListener('touchstart', (e) => e.stopPropagation());
-            projectsWrapper.addEventListener('touchmove', (e) => e.stopPropagation());
-            projectsWrapper.addEventListener('touchend', (e) => e.stopPropagation());
-        }
-
-        // ============================
-        // LÓGICA DO NOVO CARROSSEL DA GALERIA
-        // ============================
-        let galleryIndex = 0;
-        function moveGallery(step) {
-            const galleryImages = document.querySelectorAll('#gallery-inner img');
-            if(!galleryImages.length) return;
-
-            // Remove classe active da imagem atual
-            galleryImages[galleryIndex].classList.remove('active');
-
-            // Calcula novo índice
-            galleryIndex += step;
-            if (galleryIndex >= galleryImages.length) galleryIndex = 0;
-            if (galleryIndex < 0) galleryIndex = galleryImages.length - 1;
-
-            // Adiciona classe active na nova imagem
-            galleryImages[galleryIndex].classList.add('active');
-        }
-
-        // Previne swipe do slider principal ao tocar no carrossel da galeria
-        const galleryCarousel = document.querySelector('.gallery-carousel');
-        if(galleryCarousel) {
-            galleryCarousel.addEventListener('touchstart', (e) => e.stopPropagation());
-            galleryCarousel.addEventListener('touchmove', (e) => e.stopPropagation());
-            galleryCarousel.addEventListener('touchend', (e) => e.stopPropagation());
-        }
-
     </script>
 </body>
 </html>
-
