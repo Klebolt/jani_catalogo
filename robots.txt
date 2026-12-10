@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://janibrandi.com.br/sitemap.xml
